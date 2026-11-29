@@ -1,74 +1,117 @@
-'''
-import threading
-import time
+'''SET 5 — Hospital Patient Management
+30 Marks | Getter/Setter · Inheritance · Exceptions · Datetime
+Questions
+Easy — 10 Marks
+Q1. Class and Constructor (5)
+
+Create a Patient class with Patient ID, Patient Name, Age and Disease.
+
+Q2. Object Creation (5)
+
+Create two Patient objects and display their details.
+Moderate — 15 Marks
+Q3. Getter and Setter (5)
+
+Implement getter and setter for age. Age must not be negative.
+
+Q4. Inheritance (5)
+
+Create an InPatient class inheriting from Patient.
+
+Add:
+- Room Number
+- Number of Days
+Calculate total bill at ₹2,000 per day.
+
+Q5. Exception Handling (5)
+
+Handle invalid age and number of days using exceptions.
+Difficult — 5 Marks
+Q6. Datetime (5)
+
+Use datetime to store the admission date and calculate how many days have passed since admission.
+Complete Answer — main.py'''
+
+from datetime import datetime
+from datetime import date
 
 
-class Product:
+class Patient:
 
     # Q1: Constructor
-    def __init__(self, product_id, name, price, quantity):
-        self.product_id = product_id
+    def __init__(self, patient_id, name, age, disease):
+        self.patient_id = patient_id
         self.name = name
-        self.price = price
-        self.__quantity = quantity
+        self.__age = age
+        self.disease = disease
 
     # Q3: Getter
-    def get_quantity(self):
-        return self.__quantity
+    def get_age(self):
+        return self.__age
 
     # Q3: Setter
-    def set_quantity(self, quantity):
-        if quantity < 0:
-            raise ValueError("Quantity cannot be negative")
-        self.__quantity = quantity
+    def set_age(self, age):
+        if age < 0:
+            raise ValueError("Age cannot be negative")
+        self.__age = age
 
     # Q2: Display
     def display(self):
-        print("Product ID:", self.product_id)
-        print("Product Name:", self.name)
-        print("Price:", self.price)
-        print("Quantity:", self.__quantity)
-
-    # Q4: Total amount with discount
-    def total_amount(self):
-        total = self.price * self.__quantity
-
-        if total > 2000:
-            discount = total * 0.10
-        else:
-            discount = 0
-
-        final_amount = total - discount
-
-        return final_amount
-
-    # Q5: Operator overloading
-    def __add__(self, other):
-        return self.total_amount() + other.total_amount()
+        print("Patient ID:", self.patient_id)
+        print("Name:", self.name)
+        print("Age:", self.__age)
+        print("Disease:", self.disease)
 
 
-# Q6: Product search thread function
-def search_product(product):
-    print("\nSearching for product...")
-    time.sleep(2)
-    print("Product found:", product.name)
+# Q4: Inheritance
+class InPatient(Patient):
+
+    def __init__(
+        self, patient_id, name, age, disease,
+        room_number, days, admission_date
+    ):
+        super().__init__(patient_id, name, age, disease)
+
+        self.room_number = room_number
+        self.__days = days
+        self.admission_date = admission_date
+
+    # Getter for days
+    def get_days(self):
+        return self.__days
+
+    # Setter for days
+    def set_days(self, days):
+        if days <= 0:
+            raise ValueError("Days must be greater than zero")
+        self.__days = days
+
+    # Calculate bill
+    def calculate_bill(self):
+        return self.__days * 2000
+
+    # Q6: Calculate days since admission
+    def days_since_admission(self):
+        today = date.today()
+        difference = today - self.admission_date
+        return difference.days
+
+    # Display inpatient details
+    def display(self):
+        super().display()
+
+        print("Room Number:", self.room_number)
+        print("Number of Days:", self.__days)
+        print("Admission Date:", self.admission_date)
+        print("Total Bill:", self.calculate_bill())
+        print("Days Since Admission:", self.days_since_admission())
 
 
-# Q6: Cart calculation thread function
-def calculate_cart(p1, p2):
-    print("\nCalculating cart...")
-    time.sleep(2)
+# Q1 & Q2: Create Patient objects
+p1 = Patient(101, "Amit", 25, "Fever")
+p2 = Patient(102, "Neha", 30, "Cold")
 
-    total = p1.total_amount() + p2.total_amount()
-
-    print("Cart Total:", total)
-
-
-# Q1 & Q2: Create objects
-p1 = Product(101, "Laptop", 1500, 2)
-p2 = Product(102, "Mouse", 500, 2)
-
-print("----- Product Details -----")
+print("----- Patient Details -----")
 
 p1.display()
 print()
@@ -77,38 +120,52 @@ p2.display()
 
 
 # Q3: Getter and Setter
-print("\n----- Quantity Update -----")
+print("\n----- Age Update -----")
 
-print("Old Quantity:", p1.get_quantity())
-p1.set_quantity(3)
-print("New Quantity:", p1.get_quantity())
-
-
-# Q4: Calculate amount
-print("\n----- Product Amount -----")
-
-print("Laptop Amount:", p1.total_amount())
-print("Mouse Amount:", p2.total_amount())
+print("Old Age:", p1.get_age())
+p1.set_age(26)
+print("New Age:", p1.get_age())
 
 
-# Q5: Operator overloading
-print("\n----- Adding Product Amounts -----")
+# Q5: Exception handling for invalid age
+print("\n----- Age Validation -----")
 
-combined_amount = p1 + p2
+try:
+    p1.set_age(-5)
+except ValueError as e:
+    print("Error:", e)
 
-print("Combined Amount:", combined_amount)
+
+# Q4: InPatient object
+print("\n----- InPatient Details -----")
+
+admission_date = datetime(2026, 11, 20).date()
+
+ip1 = InPatient(
+    103,
+    "Rahul",
+    40,
+    "Surgery",
+    205,
+    5,
+    admission_date
+)
+
+ip1.display()
 
 
-# Q6: Multithreading
-print("\n----- Multithreading -----")
+# Q5: Exception handling for invalid days
+print("\n----- Days Validation -----")
 
-t1 = threading.Thread(target=search_product, args=(p1,))
-t2 = threading.Thread(target=calculate_cart, args=(p1, p2))
+try:
+    ip1.set_days(-3)
+except ValueError as e:
+    print("Error:", e)
 
-t1.start()
-t2.start()
 
-t1.join()
-t2.join()
+# Q6: Datetime
+print("\n----- Admission Date Calculation -----")
 
-print("Shopping process completed")'''
+print("Admission Date:", ip1.admission_date)
+print("Today's Date:", date.today())
+print("Days Passed:", ip1.days_since_admission())
