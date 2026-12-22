@@ -169,3 +169,4 @@ print("\n----- Admission Date Calculation -----")
 print("Admission Date:", ip1.admission_date)
 print("Today's Date:", date.today())
 print("Days Passed:", ip1.days_since_admission())
+
